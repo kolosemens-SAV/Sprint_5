@@ -17,9 +17,11 @@ class TestRegistration:
         driver.find_element(*RegistrationPageLocators.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*RegistrationPageLocators.REGISTER_SUBMIT).click()
 
-        WebDriverWait(driver, 10).until(
+        # После успешной регистрации открывается страница входа — проверяем кнопку «Войти»
+        login_button = WebDriverWait(driver, 10).until(
             expected_conditions.visibility_of_element_located(LoginPageLocators.LOGIN_SUBMIT)
         )
+        assert login_button.is_displayed()
 
     def test_registration_with_short_password(self, driver):
         """Ошибка при пароле короче 6 символов."""

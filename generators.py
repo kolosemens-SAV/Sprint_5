@@ -21,4 +21,4 @@ def generate_password(length=6):
 
 def generate_credentials():
     """Возвращает (name, email, password)."""
-    return generate_name(), generate_email(), generate_password(6)
+    return generate_name(), generate_email(), generate_password()

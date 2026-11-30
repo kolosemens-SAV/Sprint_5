@@ -10,7 +10,6 @@ from locators.locators import (
     MainPageLocators,
     LoginPageLocators,
     RegistrationPageLocators,
-    ProfilePageLocators,
 )
 
 
@@ -20,8 +19,10 @@ def driver():
     options.add_argument('--no-proxy-server')
     driver = webdriver.Chrome(options=options)
     driver.maximize_window()
-    yield driver
-    driver.quit()
+    try:
+        yield driver
+    finally:
+        driver.quit()
 
 
 @pytest.fixture
