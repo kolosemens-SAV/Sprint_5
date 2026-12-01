@@ -20,5 +20,4 @@ python3 -m pytest tests/ -v
 - `tests/` — тесты по функциональности
 - `conftest.py` — фикстуры
 - `generators.py` — генераторы email и пароля
-- `config.py` — базовый URL# Sprint_5
-# Sprint_5
+- `config.py` — базовый URL
