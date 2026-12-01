@@ -28,6 +28,12 @@ class MainPageLocators:
     # Активная вкладка конструктора (по классу tab_tab_type_current)
     ACTIVE_TAB = (By.XPATH, "//div[contains(@class, 'tab_tab_type_current')]")
 
+    # Активная вкладка конструктора по тексту (шаблон, подставляется название жанра)
+    ACTIVE_TAB_WITH_TEXT = (
+        By.XPATH,
+        "//div[contains(@class, 'tab_tab_type_current')][.//span[text()='{genre}']]"
+    )
+
 
 class LoginPageLocators:
     """Локаторы страницы входа (/login)."""
